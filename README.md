@@ -61,8 +61,24 @@
 
 <picture>
   <source media="(max-width: 680px)" srcset="./assets/toolbox-small.svg">
-  <img src="./assets/toolbox.svg" width="100%" alt="AI agents — LangGraph, LangChain, MCP, Gemini, ChromaDB. Machine learning — Python, PyTorch, scikit-learn, OpenCV, YOLO. Web and APIs — TypeScript, Next.js, React, NestJS, FastAPI. Data and deployment — PostgreSQL, Redis, Docker, MLflow, DVC.">
+  <img src="./assets/toolbox.svg" width="100%" alt="Languages — Python, TypeScript, JavaScript, Java, C, R. AI agents &amp; RAG — LangGraph, LangChain, MCP, Gemini, ChromaDB, Hugging Face. ML &amp; vision — PyTorch, scikit-learn, OpenCV, YOLO, NumPy, pandas. Web &amp; mobile — React, Next.js, React Native, Tailwind CSS, Vite, Vitest. Backend &amp; APIs — FastAPI, Flask, Node.js, Express, NestJS, Fastify. Data systems — PostgreSQL, MongoDB, Redis, RabbitMQ, SQLite, Hadoop. MLOps &amp; CI/CD — Docker, MLflow, DVC, Git, GitHub Actions, Linux.">
 </picture>
+
+<details>
+<summary><b>More tools and how I use them</b></summary>
+
+<picture>
+  <source media="(max-width: 680px)" srcset="./assets/extras-small.svg">
+  <img src="./assets/extras.svg" width="100%" alt="More tools — Playwright, JWT, SQLAlchemy, Drizzle ORM, Ethereum, Jupyter.">
+</picture>
+
+- **AI agents** · In [Twiggy Genie](https://github.com/abhimaiya3175/Twiggy-Genie-order-food-from-any-AI-assistant), I use LangGraph to pause for checkout approval and MCP to expose ordering tools to other assistants.
+- **Search and retrieval** · My travel planner uses LangChain and ChromaDB to retrieve local information for an itinerary. WebSockets send updates to the user.
+- **Speech and NLP** · I used Whisper, speaker diarization and LDA topic modelling for meeting minutes, and TF-IDF with Naive Bayes for triage classification.
+- **Vision and hardware** · For crowd alerts, my team combined YOLO person counts with audio levels and sent a risk score to an FPGA over UART.
+- **Applied ML** · I used scikit-learn for energy forecasts and XGBoost to classify water samples from sensor readings. I’ve also worked with Hadoop MapReduce for batch processing.
+
+</details>
 
 ## Achievements and research
 
