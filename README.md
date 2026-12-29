@@ -5,7 +5,7 @@
 <p align="center">
   I build AI agents and the backend systems that check their decisions.<br>
   <b>RV College of Engineering, Bengaluru</b> · B.E. in AI/ML · 2023–2027
-</p>
+</p> 
 
 <p align="center">
   <a href="https://www.linkedin.com/in/abhilash-maiya-y/"><img src="./assets/linkedin.svg" height="34" alt="LinkedIn"></a>
