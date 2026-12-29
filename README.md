@@ -1,3 +1,5 @@
+<a id="profile-top" name="profile-top"></a>
+
 <img src="./assets/bengaluru.png" width="100%" alt="Abhilash Maiya Y • AI/ML Engineer in Bengaluru, India">
 
 <p align="center">
@@ -57,19 +59,27 @@
 
 ## Toolbox
 
-- **AI agents** · LangGraph, LangChain, MCP, Gemini, ChromaDB
-- **Machine learning** · Python, PyTorch, scikit-learn, OpenCV, YOLO
-- **Web and APIs** · TypeScript, Next.js, React, NestJS, FastAPI
-- **Data and deployment** · PostgreSQL, Redis, Docker, MLflow, DVC
+<picture>
+  <source media="(max-width: 680px)" srcset="./assets/toolbox-small.svg">
+  <img src="./assets/toolbox.svg" width="100%" alt="AI agents — LangGraph, LangChain, MCP, Gemini, ChromaDB. Machine learning — Python, PyTorch, scikit-learn, OpenCV, YOLO. Web and APIs — TypeScript, Next.js, React, NestJS, FastAPI. Data and deployment — PostgreSQL, Redis, Docker, MLflow, DVC.">
+</picture>
 
-## Beyond the code
+## Achievements and research
 
-- **Big Hack 2025 runner-up** · I worked on a peer-to-peer energy marketplace built in 24 hours.
-- **Final-year project** · I’m building ARES, an offline security analyst that uses MITRE ATT&amp;CK to predict what might happen next in an attack.
-- **Soil health research** · I’m analysing 10.8 million Soil Health Card records across 32 Indian states and union territories to map nutrient deficiencies.
+<picture>
+  <source media="(max-width: 680px)" srcset="./assets/milestones-small.svg">
+  <img src="./assets/milestones.svg" width="100%" alt="Big Hack 2025 runner-up for a peer-to-peer energy marketplace built in 24 hours. ARES, my final-year project, is an offline security analyst that uses MITRE ATT&amp;CK to predict the next attack step. My soil research maps nutrient deficiencies in 10.8 million-plus Soil Health Card records across 32 Indian states and union territories.">
+</picture>
 
 ## Contact
 
-I’m open to **AI/ML internships and collaborations**, especially in AI agents, computer vision and offline inference.
+<a href="mailto:abhilashmaiya35@gmail.com"><picture>
+  <source media="(max-width: 680px)" srcset="./assets/connect-small.svg">
+  <img src="./assets/connect.svg" width="100%" alt="Open to AI/ML internships and collaborations in AI agents, computer vision and offline inference. Email Abhilash at abhilashmaiya35@gmail.com.">
+</picture></a>
 
-[Email me](mailto:abhilashmaiya35@gmail.com) · [LinkedIn](https://www.linkedin.com/in/abhilash-maiya-y/) · [All repositories](https://github.com/abhimaiya3175?tab=repositories)
+<p align="center">
+  <a href="https://www.linkedin.com/in/abhilash-maiya-y/">LinkedIn</a> ·
+  <a href="https://github.com/abhimaiya3175?tab=repositories">All repositories</a> ·
+  <a href="#profile-top">Back to top</a>
+</p>
