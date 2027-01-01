@@ -63,27 +63,17 @@ def fetch(end):
     return repos
 
 def measure(repos, end):
-    days = [end - i*DAY for i in reversed(range(DAYS))]
-    counts = Counter(d for repo in repos for d in repo["dates"])
-    values = [counts[d.isoformat()] for d in days]
-    # An empty, unfinished UTC day does not break yesterday's streak.
-    best = run = 0
-    for v in (values if values[-1] else values[:-1]):
-        run = run + 1 if v else 0
-        best = max(best,run)
-    langs = Counter(r.get("language") or "Other" for r in repos)
-    labels = sorted(((k,v) for k,v in langs.items() if k != "Other"),key=lambda a:(-a[1],a[0]))[:5]
-    if rest := len(repos)-sum(n for _,n in labels):
-        labels.append(("Other",rest))
-    return dict(days=days,values=values,active=sum(v>0 for v in values),commits=sum(values),
-                best=best,current=run,stars=sum(r["stargazers_count"] for r in repos),
-                count=len(repos),languages=labels)
+    start = (end - (DAYS - 1) * DAY).isoformat()
+    last = end.isoformat()
+    counts = Counter(d for repo in repos for d in repo["dates"] if start <= d <= last)
+    return dict(count=len(repos), stars=sum(r["stargazers_count"] for r in repos),
+                active=len(counts), commits=sum(counts.values()))
 
 def rect(x,y,w,h,fill,r=0):
     return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{r}" fill="{fill}"/>'
 
-def text(x,y,label,size=16,color=WHITE,weight=400,anchor="start",mono=False):
-    font = "Courier New,monospace" if mono else "Arial,Helvetica,sans-serif"
+def text(x,y,label,size=16,color=WHITE,weight=400,anchor="start"):
+    font = "Arial,Helvetica,sans-serif"
     return (f'<text x="{x}" y="{y}" font-size="{size}" font-weight="{weight}" '
             f'fill="{color}" font-family="{font}" text-anchor="{anchor}">{escape(str(label))}</text>')
 
@@ -107,64 +97,11 @@ def summary(m,mobile):
         s += rect(16,84,358,1,LINE)
     return svg(w,h,"Public repository statistics",s)
 
-def activity(m,mobile):
-    w,h = (390,525) if mobile else (900,302)
-    x=21 if mobile else 30
-    days,values=m["days"],m["values"]
-    end = days[-1]
-    start = days[0]
-    first = start.strftime("%d %b" if start.year == end.year else "%d %b %Y")
-    stamp = f'{first} – {end:%d %b %Y} UTC'
-    s = text(x,34,"COMMIT ACTIVITY",16,GREEN,700,mono=True)
-    s += text(x,59,stamp,15,DIM)
-    # Each column is a Monday-to-Sunday week. Empty edge dates stay blank.
-    offset=start.weekday()
-    step=19 if mobile else 20
-    left=x+42
-    for idx in (0,2,4,6):
-        s += text(x,91+idx*step,["Mon","","Wed","","Fri","","Sun"][idx],14,DIM)
-    for i,(d,n) in enumerate(zip(days,values)):
-        col,row=divmod(i+offset,7)
-        c = "#24334e" if not n else "#21695f" if n<=2 else "#2da88b" if n<=5 else GREEN
-        px,py=left+step*col,78+row*step
-        s += f'<g><title>{d} · {n} commits</title>'+rect(px,py,step-4,step-4,c,3)
-        if d == end:
-            s += f'<rect x="{px-1}" y="{py-1}" width="{step-2}" height="{step-2}" rx="4" fill="none" stroke="{WHITE}" stroke-width="1.5"/>'
-        s += '</g>'
-    if not mobile:
-        s += rect(453,24,1,h-48,LINE)
-    y=230 if mobile else 239
-    gap=119 if mobile else 137
-    s += text(x,y,"Commits today",15,DIM)+text(x,y+29,f"{values[-1]:,}",23,GREEN,700)
-    for j,(key,label) in enumerate([("current","Current streak"),("best","Best streak")],1):
-        n=m[key]
-        s+=text(x+j*gap,y,label,15,DIM)+text(x+j*gap,y+29,f'{n} day'+('s' if n!=1 else ''),23,WHITE,700)
-    if mobile:
-        s+=rect(21,281,348,1,LINE)
-    x,y=(21,311) if mobile else (486,34)
-    s+=text(x,y,"PRIMARY LANGUAGES",16,GOLD,700,mono=True)
-    s+=text(x,y+25,"Public repositories by main language",15,DIM)
-    largest=max(n for _,n in m["languages"])
-    for i,(name,n) in enumerate(m["languages"]):
-        ypos=y+58+i*(27 if mobile else 34)
-        color=[BLUE,GREEN,GOLD,LILAC,"#fb9c87","#93a6c4"][i]
-        label={"Jupyter Notebook":"Jupyter"}.get(name,name)
-        if len(label)>15:
-            label=label[:14]+"…"
-        length= w-x-(28 if mobile else 40)-143
-        s+=text(x,ypos,label,15,WHITE)
-        s+=rect(x+118,ypos-11,length,10,LINE,5)
-        s+=rect(x+118,ypos-11,round(length*n/largest,1),10,color,5)
-        s+=text(w-(22 if mobile else 32),ypos,n,16,color,700,"end")
-    return svg(w,h,"Commit calendar and primary languages",s)
-
-def render(repos,end,dest=Path("assets")):
-    m=measure(repos,end)
-    for name,draw in (("summary",summary),("activity",activity)):
-        for mobile in (False,True):
-            suffix="-small" if mobile else ""
-            (dest/f"{name}{suffix}.svg").write_text(draw(m,mobile),encoding="utf-8")
-    return m
+def render(repos, end, dest=Path("assets")):
+    metrics = measure(repos, end)
+    for mobile, filename in ((False, "summary.svg"), (True, "summary-small.svg")):
+        (dest / filename).write_text(summary(metrics, mobile), encoding="utf-8")
+    return metrics
 
 def main():
     end=datetime.now(timezone.utc).date()

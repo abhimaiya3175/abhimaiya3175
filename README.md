@@ -14,13 +14,13 @@
 </p>
 
 <p align="center">
-  <a href="#featured-projects">Projects</a> · <a href="#github-activity">GitHub activity</a> · <a href="#toolbox">Toolbox</a> · <a href="#contact">Contact</a>
+  <a href="#featured-projects">Projects</a> · <a href="#toolbox">Toolbox</a> · <a href="#contact">Contact</a>
 </p>
 
-<a href="#github-activity"><picture>
+<picture>
   <source media="(max-width: 680px)" srcset="./assets/summary-small.svg">
-  <img src="./assets/summary.svg" width="100%" alt="Public repository count, stars received, and the last 90 days of commits and active days. See GitHub activity below.">
-</picture></a>
+  <img src="./assets/summary.svg" width="100%" alt="Public repository count, stars received, and the last 90 days of commits and active days.">
+</picture>
 
 ## Featured projects
 
@@ -47,15 +47,6 @@
 - **[Ghost Data Still Exists](https://github.com/abhimaiya3175/Ghost-Data-Still-Exists/blob/main/code/northstar_audit/cli.py)** checks historical identities and reconstructs the evidence available at the audit date. Missing evidence stays flagged as a gap.
 
 </details>
-
-## GitHub activity
-
-<a href="https://github.com/abhimaiya3175?tab=overview#contributions"><picture>
-  <source media="(max-width: 680px)" srcset="./assets/activity-small.svg">
-  <img src="./assets/activity.svg" width="100%" alt="90 days of public repository activity including today's commits, current and best streaks, and primary languages by repository count. Open my GitHub contributions.">
-</picture></a>
-
-<sub>The outlined square marks today (UTC). Brighter squares mean more commits across the default branches of my public repositories, including all contributors. Languages are ranked by repository count. [Checks scheduled every 5 minutes](https://github.com/abhimaiya3175/abhimaiya3175/actions/workflows/profile-stats.yml) · [My contributions](https://github.com/abhimaiya3175?tab=overview#contributions)</sub>
 
 ## Toolbox
 
