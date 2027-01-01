@@ -52,10 +52,10 @@
 
 <a href="https://github.com/abhimaiya3175?tab=overview#contributions"><picture>
   <source media="(max-width: 680px)" srcset="./assets/activity-small.svg">
-  <img src="./assets/activity.svg" width="100%" alt="Public repository activity over 90 days, current and best commit streaks, and main languages by repository count. Open my GitHub contributions.">
+  <img src="./assets/activity.svg" width="100%" alt="90 days of public repository activity including today's commits, current and best streaks, and primary languages by repository count. Open my GitHub contributions.">
 </picture></a>
 
-<sub>Activity includes all contributors on the default branches of my public repositories over 90 complete UTC days. Brighter squares mean more commits. The language chart counts repositories. [View my personal contributions](https://github.com/abhimaiya3175?tab=overview#contributions).</sub>
+<sub>The outlined square marks today (UTC). Brighter squares mean more commits across the default branches of my public repositories, including all contributors. Languages are ranked by repository count. [Checks scheduled every 5 minutes](https://github.com/abhimaiya3175/abhimaiya3175/actions/workflows/profile-stats.yml) · [My contributions](https://github.com/abhimaiya3175?tab=overview#contributions)</sub>
 
 ## Toolbox
 

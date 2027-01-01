@@ -3,7 +3,7 @@ import json
 import os
 import time
 from collections import Counter
-from datetime import date, datetime, timezone, timedelta
+from datetime import datetime, timezone, timedelta
 from html import escape
 from pathlib import Path
 from urllib.error import HTTPError
@@ -66,8 +66,9 @@ def measure(repos, end):
     days = [end - i*DAY for i in reversed(range(DAYS))]
     counts = Counter(d for repo in repos for d in repo["dates"])
     values = [counts[d.isoformat()] for d in days]
+    # An empty, unfinished UTC day does not break yesterday's streak.
     best = run = 0
-    for v in values:
+    for v in (values if values[-1] else values[:-1]):
         run = run + 1 if v else 0
         best = max(best,run)
     langs = Counter(r.get("language") or "Other" for r in repos)
@@ -112,7 +113,8 @@ def activity(m,mobile):
     days,values=m["days"],m["values"]
     end = days[-1]
     start = days[0]
-    stamp = f'{start:%d %b} – {end:%d %b %Y} UTC'
+    first = start.strftime("%d %b" if start.year == end.year else "%d %b %Y")
+    stamp = f'{first} – {end:%d %b %Y} UTC'
     s = text(x,34,"COMMIT ACTIVITY",16,GREEN,700,mono=True)
     s += text(x,59,stamp,15,DIM)
     # Each column is a Monday-to-Sunday week. Empty edge dates stay blank.
@@ -124,19 +126,25 @@ def activity(m,mobile):
     for i,(d,n) in enumerate(zip(days,values)):
         col,row=divmod(i+offset,7)
         c = "#24334e" if not n else "#21695f" if n<=2 else "#2da88b" if n<=5 else GREEN
-        s += f'<g><title>{d} · {n} commits</title>'+rect(left+step*col,78+row*step,step-4,step-4,c,3)+'</g>'
+        px,py=left+step*col,78+row*step
+        s += f'<g><title>{d} · {n} commits</title>'+rect(px,py,step-4,step-4,c,3)
+        if d == end:
+            s += f'<rect x="{px-1}" y="{py-1}" width="{step-2}" height="{step-2}" rx="4" fill="none" stroke="{WHITE}" stroke-width="1.5"/>'
+        s += '</g>'
     if not mobile:
         s += rect(453,24,1,h-48,LINE)
     y=230 if mobile else 239
-    s += text(x,y,"Current streak",15,DIM)+text(x+178,y,"Best streak",15,DIM)
-    for j,key in enumerate(["current","best"]):
+    gap=119 if mobile else 137
+    s += text(x,y,"Commits today",15,DIM)+text(x,y+29,f"{values[-1]:,}",23,GREEN,700)
+    for j,(key,label) in enumerate([("current","Current streak"),("best","Best streak")],1):
         n=m[key]
-        s+=text(x+j*178,y+29,f'{n} day'+('s' if n!=1 else ''),23,WHITE,700)
+        s+=text(x+j*gap,y,label,15,DIM)+text(x+j*gap,y+29,f'{n} day'+('s' if n!=1 else ''),23,WHITE,700)
     if mobile:
         s+=rect(21,281,348,1,LINE)
     x,y=(21,311) if mobile else (486,34)
     s+=text(x,y,"PRIMARY LANGUAGES",16,GOLD,700,mono=True)
     s+=text(x,y+25,"Public repositories by main language",15,DIM)
+    largest=max(n for _,n in m["languages"])
     for i,(name,n) in enumerate(m["languages"]):
         ypos=y+58+i*(27 if mobile else 34)
         color=[BLUE,GREEN,GOLD,LILAC,"#fb9c87","#93a6c4"][i]
@@ -146,7 +154,7 @@ def activity(m,mobile):
         length= w-x-(28 if mobile else 40)-143
         s+=text(x,ypos,label,15,WHITE)
         s+=rect(x+118,ypos-11,length,10,LINE,5)
-        s+=rect(x+118,ypos-11,round(length*n/m["languages"][0][1],1),10,color,5)
+        s+=rect(x+118,ypos-11,round(length*n/largest,1),10,color,5)
         s+=text(w-(22 if mobile else 32),ypos,n,16,color,700,"end")
     return svg(w,h,"Commit calendar and primary languages",s)
 
@@ -158,7 +166,9 @@ def render(repos,end,dest=Path("assets")):
             (dest/f"{name}{suffix}.svg").write_text(draw(m,mobile),encoding="utf-8")
     return m
 
-if __name__ == "__main__":
-    # Use full UTC days to avoid treating an unfinished day as a broken streak.
-    end=datetime.now(timezone.utc).date()-DAY
+def main():
+    end=datetime.now(timezone.utc).date()
     render(fetch(end),end)
+
+if __name__ == "__main__":
+    main()
